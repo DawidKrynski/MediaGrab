@@ -4,7 +4,7 @@ cffi==2.1.1
 charset-normalizer==3.5.1
 curl_cffi==0.16.3
 dbus-next==0.2.3
-gallery_dl==1.32.13
+gallery_dl==1.32.21
 idna==3.20
 iniconfig==2.3.0
 mutagen==1.48.1
@@ -24,5 +24,5 @@ shiboken6==6.11.2
 typing_extensions==4.16.0
 urllib3==2.8.0
 websockets==17.1
-yt-dlp==2026.8.19
+yt-dlp==2026.10.26
 yt-dlp-ejs==0.8.0

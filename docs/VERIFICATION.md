@@ -4,6 +4,21 @@ MediaGrab separates automated application checks from native desktop observation
 and live website compatibility. A passing local download test does not establish
 access to an external website.
 
+## Linux engine update for X with browser cookies - 2026-11-23
+
+With the Browser cookies choice set to a signed-in Brave profile, every X post failed
+as "unavailable": gallery-dl 1.32.12 could no longer extract X's client transaction
+key (`ondemand.s` script lookup returned 404). Anonymous requests were unaffected.
+The Linux virtualenv now uses gallery-dl 1.32.21 and yt-dlp 2026.10.26, and the
+minimum versions in `pyproject.toml` were raised to match.
+
+- **Automated:** 136 passed, 3 skipped (`pytest --integration`, offscreen), Ruff and
+  `pip check` clean.
+- **Live website (not a native desktop observation):** through `MediaService` with
+  Brave cookies and without cookies, two public X posts (one video, one video with
+  two images) inspected and downloaded their video. The portable Windows package
+  still pins the older engines and was not rebuilt.
+
 ## Portable Windows package — 2026-09-25
 
 `tools/build_windows.ps1` built `MediaGrab-Windows-x64.zip` (53.3 MB, 102 MB
