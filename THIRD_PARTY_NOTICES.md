@@ -18,8 +18,8 @@ required when redistributing those dependencies.
 | Component | Reviewed version | License declared by the package | Use / upstream |
 | --- | --- | --- | --- |
 | PySide6 | 6.11.2 | LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only; inspect the actual Qt modules and embedded components | GUI; [Qt for Python](https://doc.qt.io/qtforpython-6/licenses.html) |
-| yt-dlp | 2026.8.19 | Unlicense for the PyPI package | Separate download process; [licensing and artifact differences](https://github.com/yt-dlp/yt-dlp#licensing) |
-| gallery-dl | 1.32.13 | GPL-2.0-only | Separate download process; [license](https://github.com/mikf/gallery-dl/blob/master/LICENSE) |
+| yt-dlp | 2026.12.6 | Unlicense for the PyPI package | Separate download process; [licensing and artifact differences](https://github.com/yt-dlp/yt-dlp#licensing) |
+| gallery-dl | 1.32.22 | GPL-2.0-only | Separate download process; [license](https://github.com/mikf/gallery-dl/blob/master/LICENSE) |
 | dbus-next | 0.2.3 | MIT | FileManager1 integration; [license](https://github.com/altdesktop/python-dbus-next/blob/master/LICENSE) |
 | requests | 2.34.2 | Apache-2.0; package includes LICENSE and NOTICE | Thumbnail HTTP requests; [source](https://github.com/psf/requests) |
 
@@ -32,7 +32,7 @@ Addons module is used or available under LGPL. See [Qt module licensing](https:/
 | Package | Reviewed version | Declared license / scope |
 | --- | --- | --- |
 | brotli | 1.2.0 | MIT |
-| certifi | 2026.7.22 | MPL-2.0 |
+| certifi | 2026.11.20 | MPL-2.0 |
 | cffi | 2.1.1 | MIT-0; embedded native components must be checked separately |
 | charset-normalizer | 3.5.1 | MIT |
 | curl_cffi | 0.16.3 | MIT for the Python binding; not a complete license inventory for its native wheel payload |
@@ -46,7 +46,7 @@ Addons module is used or available under LGPL. See [Qt module licensing](https:/
 | typing_extensions | 4.16.0 | PSF-2.0 |
 | urllib3 | 2.8.0 | MIT |
 | websockets | 17.1 | BSD-3-Clause |
-| yt-dlp-ejs | 0.8.0 | Unlicense AND MIT AND ISC, including its embedded JavaScript components |
+| yt-dlp-ejs | 0.9.0 | Unlicense AND MIT AND ISC, including its embedded JavaScript components |
 
 The yt-dlp project documents its [optional dependencies and their licenses](https://github.com/yt-dlp/yt-dlp#dependencies).
 The curl-cffi project is maintained at [lexiforest/curl_cffi](https://github.com/lexiforest/curl_cffi).
@@ -84,7 +84,7 @@ environment needs its own exact-version inventory.
 ## Portable Windows package
 
 The Windows ZIP bundles Python 3.13 and the runtime packages above at the versions
-pinned in `tools/windows/requirements-build.txt` (for example gallery-dl 1.32.13,
+pinned in `tools/windows/requirements-build.txt` (for example gallery-dl 1.32.22,
 urllib3 2.8.0, and idna 3.20), plus the PyInstaller 6.22.3 bootloader. Its generated
 `THIRD_PARTY_NOTICES.txt` is the authoritative notice file for that package: it
 reproduces the full license texts, Qt's third-party attributions, and the licenses
