@@ -136,6 +136,22 @@ engines, rerun the tests below before reporting a verified combination.
 including test tools. It is a verification snapshot, not a cross-platform lockfile
 or a promise that old engines still handle current websites.
 
+### Automatic engine updates
+
+Websites change often, and an outdated engine then fails (MediaGrab reports this
+as an `outdated` error). To keep the engines current, install a daily systemd
+user timer once:
+
+```bash
+./scripts/install-engine-updates.sh
+```
+
+It runs `scripts/update-engines.sh`, which upgrades yt-dlp, yt-dlp-ejs and
+gallery-dl (below 2.0) in `.venv`, skips the run while a download is in progress,
+and reruns the tests; if they fail, the previous versions are reinstalled. Results
+are in `journalctl --user -u mediagrab-engines`. Remove it with
+`systemctl --user disable --now mediagrab-engines.timer`.
+
 To uninstall, remove the **MediaGrab** desktop entry from your user applications
 directory (`${XDG_DATA_HOME:-~/.local/share}/applications/mediagrab.desktop`) and
 remove this checkout and its virtual environment when no longer needed. Saved

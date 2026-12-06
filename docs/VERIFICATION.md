@@ -13,6 +13,12 @@ only images were offered. Anonymous requests were unaffected. The Linux virtuale
 uses yt-dlp 2026.12.6 and yt-dlp-ejs 0.9.0 (minimum yt-dlp in `pyproject.toml` raised);
 the same link then downloaded through `MediaService` with Brave cookies.
 
+Such failures are now reported as `outdated` instead of a network error, and
+`scripts/update-engines.sh` with its daily user timer keeps the Linux engines
+current. Checked on this PC: an update run through the timer's service upgraded
+yt-dlp-ejs and passed the tests, a run with a deliberately failing test restored
+the previous versions, and gallery-dl moved to 1.32.22.
+
 - **Automated:** 136 passed, 3 skipped (`pytest --integration`, offscreen), Ruff and
   `pip check` clean.
 

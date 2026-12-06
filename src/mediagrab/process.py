@@ -114,6 +114,26 @@ def classify_error(text: str) -> MediaError:
             "dependency",
             "A required download component is missing. The application installation needs repair.",
         )
+    full = text.lower()
+    if "no supported javascript runtime" in full:
+        return MediaError(
+            "dependency",
+            "A JavaScript runtime (Node.js or Deno) is required for this website. Install one, then try again.",
+        )
+    # The site changed and the engine can no longer read it: only an engine update helps.
+    if any(
+        x in full
+        for x in (
+            "signature solving failed",
+            "challenge solving failed",
+            "only images are available for download",
+            "ondemand.s",
+        )
+    ):
+        return MediaError(
+            "outdated",
+            "The website changed and the download engine cannot read it yet. Update the engines (yt-dlp, gallery-dl) or MediaGrab, then try again.",
+        )
     if "empty media response" in s:
         return MediaError(
             "access",

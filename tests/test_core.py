@@ -460,6 +460,27 @@ def test_instagram_empty_response_is_not_misreported_as_login():
     assert "expired" not in str(error)
 
 
+def test_engine_that_cannot_read_the_site_is_reported_as_outdated():
+    error = classify_error(
+        "WARNING: [youtube] abc: Signature solving failed: Some formats may be missing. "
+        "Ensure you have a supported JavaScript runtime and challenge solver script "
+        "distribution installed.\n"
+        "WARNING: [youtube] abc: n challenge solving failed: Some formats may be missing.\n"
+        "WARNING: Only images are available for download. use --list-formats to see them\n"
+        "ERROR: [youtube] abc: Requested format is not available."
+    )
+    assert error.kind == "outdated"
+
+
+def test_missing_javascript_runtime_is_not_reported_as_outdated_engine():
+    error = classify_error(
+        "WARNING: [youtube] No supported JavaScript runtime could be found.\n"
+        "WARNING: [youtube] abc: n challenge solving failed: Some formats may be missing.\n"
+        "ERROR: [youtube] abc: Requested format is not available."
+    )
+    assert error.kind == "dependency"
+
+
 def test_warning_cookie_hint_does_not_override_terminal_network_error():
     error = classify_error("WARNING: See cookies documentation\nERROR: Connection reset")
     assert error.kind == "network"
