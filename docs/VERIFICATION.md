@@ -4,6 +4,18 @@ MediaGrab separates automated application checks from native desktop observation
 and live website compatibility. A passing local download test does not establish
 access to an external website.
 
+## Linux engine update for YouTube with browser cookies - 2026-12-06
+
+With the Browser cookies choice set to a signed-in Brave profile, a YouTube Shorts
+link failed as a network error: yt-dlp 2026.10.26 with yt-dlp-ejs 0.8.0 could not
+solve the signature and n challenges of the player served to signed-in sessions, so
+only images were offered. Anonymous requests were unaffected. The Linux virtualenv now
+uses yt-dlp 2026.12.6 and yt-dlp-ejs 0.9.0 (minimum yt-dlp in `pyproject.toml` raised);
+the same link then downloaded through `MediaService` with Brave cookies.
+
+- **Automated:** 136 passed, 3 skipped (`pytest --integration`, offscreen), Ruff and
+  `pip check` clean.
+
 ## Linux engine update for X with browser cookies - 2026-11-23
 
 With the Browser cookies choice set to a signed-in Brave profile, every X post failed
