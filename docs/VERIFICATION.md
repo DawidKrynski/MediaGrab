@@ -22,6 +22,15 @@ the previous versions, and gallery-dl moved to 1.32.22.
 - **Automated:** 136 passed, 3 skipped (`pytest --integration`, offscreen), Ruff and
   `pip check` clean.
 
+## Portable Windows package 1.0.1 - 2026-12-06
+
+`tools/build_windows.ps1` rebuilt `MediaGrab-Windows-x64.zip` (53.4 MB) in the same
+Windows 11 VM with the updated pins (yt-dlp 2026.12.6, yt-dlp-ejs 0.9.0, gallery-dl
+1.32.22, certifi 2026.11.20). The build environment passed 137 tests with 4
+Linux-only checks skipped, Ruff and `uv pip check`; the frozen helper passed the five
+real-engine loopback tests and reported the bundled engine versions. Not repeated
+for this package: a live website download on Windows and the native GUI walkthrough.
+
 ## Linux engine update for X with browser cookies - 2026-11-23
 
 With the Browser cookies choice set to a signed-in Brave profile, every X post failed
